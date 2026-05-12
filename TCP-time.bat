@@ -1,10 +1,6 @@
-# Fetching time from Google server via HTTPS (TCP 443)
-$response = Invoke-WebRequest -Uri "https://www.google.com" -UseBasicParsing
-$dateString = $response.Headers["Date"]
+@echo off
+echo Synchronizing time via HTTP...
 
-# Parsing the date string to local time
-$serverTime = [DateTime]::ParseExact($dateString, "r", [System.Globalization.CultureInfo]::InvariantCulture).ToLocalTime()
+powershell -NoProfile -Command "$response = Invoke-WebRequest -Uri 'https://www.google.com' -UseBasicParsing; $dateString = $response.Headers['Date']; $serverTime = [DateTime]::ParseExact($dateString, 'r', [System.Globalization.CultureInfo]::InvariantCulture).ToLocalTime(); Set-Date -Date $serverTime; Write-Host 'System time successfully synchronized to: $serverTime'"
 
-# Setting the system time (Requires Admin rights)
-Set-Date -Date $serverTime
-Write-Host "System time successfully synchronized to: $serverTime"
+pause
